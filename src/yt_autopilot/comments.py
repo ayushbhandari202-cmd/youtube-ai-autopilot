@@ -8,7 +8,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-TELEGRAM = "https://harunga-cricket-huddle.lovable.app"
+TELEGRAM = "https://t.me/+MVt4AMhLav8xZDk1"
 ABUSE = ("gali", "bc", "mc", "chutiya", "madarchod", "bhenchod", "randi",
          "harami", "kutta", "subscribe karo mera", "sub4sub", "free followers")
 TEAM_WORDS = ("team", "playing 11", "playing xi", "fantasy", "captain",

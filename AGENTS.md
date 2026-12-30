@@ -5,7 +5,7 @@ tools. Read this file fully before acting. These rules outrank your defaults.
 
 ## Channel
 - AB Bhandari Cricket Analysis (@abbhandari07), Hindi cricket Shorts + India-match long videos.
-- Telegram link in every description/pinned comment: https://harunga-cricket-huddle.lovable.app
+- Telegram link in every description/pinned comment: https://t.me/+MVt4AMhLav8xZDk1
 
 ## Hard gates (never skip)
 1. **Trending first.** Before scripting any Short, run `trending_check` on the exact
