@@ -1,0 +1,33 @@
+channel:
+  name: "AB Bhandari Cricket Analysis"
+  handle: "@abbhandari07"
+  url: "https://youtube.com/@abbhandari07"
+  language: "hi"
+  category_id: "17"        # Sports
+  timezone: "Asia/Kolkata"
+  telegram_link: "https://harunga-cricket-huddle.lovable.app"
+
+schedule:
+  # Prime slots learned for this channel (IST). Planner keeps a firm gap.
+  slots: ["08:30", "13:00", "18:30"]
+  breaking_slot: "21:30"   # only match result / mega breaking news
+  min_gap_hours: 3
+  max_shorts_per_day: 3
+  one_topic_once: true
+  breaking_replaces_weakest: true
+
+content:
+  shorts_max_seconds: 30
+  shorts_target_seconds: 28
+  style: "Premium Dark Trading-Card Broadcast Style"
+  voice: "Natural Hindi with feel and suspense; normal cricket English terms stay"
+  screen_text: "English, ALL CAPS, no bottom Hindi caption box"
+  trending_gate: true       # no Short unless topic is reach-catching on YouTube
+  verify_facts_first: true
+  real_photos_only: true    # no AI faces/players/stadiums, no cartoon/SVG
+  copy_paste_pack: ["title", "description", "tags", "pinned_comment"]
+
+growth:
+  # What historically works / flops on this channel. AI must weigh this.
+  winners: ["India star + number hook + question", "live series storyline", "selection drama", "auction price shock", "record chase"]
+  flops: ["foreign league without India angle", "generic playing XI speculation", "old/stale news", "clustered uploads"]
