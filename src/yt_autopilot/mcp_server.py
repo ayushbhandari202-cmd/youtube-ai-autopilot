@@ -138,6 +138,53 @@ def post_pinned_comment_text(video_id: str, text: str) -> dict[str, Any]:
     return svc().yt.post_comment(video_id, text)
 
 
+@mcp.tool()
+def channel_branding() -> dict[str, Any]:
+    """Channel bio/about, keywords, country, branding settings and statistics."""
+    return svc().channel_branding()
+
+
+@mcp.tool()
+def update_channel_bio(description: str = "", keywords: str = "", country: str = "IN",
+                       default_language: str = "hi", trailer_video_id: str = "") -> dict[str, Any]:
+    """Update channel bio/about description, keywords, country/language, unsubscribed trailer."""
+    return svc().update_channel_bio(description, keywords, country, default_language,
+                                    trailer_video_id, actor="mcp")
+
+
+@mcp.tool()
+def upload_captions(video_id: str, caption_file: str, language: str = "hi",
+                    name: str = "Hindi") -> dict[str, Any]:
+    """Upload a caption/subtitle file (SRT/VTT) to a video."""
+    return svc().upload_captions(video_id, caption_file, language, name, actor="mcp")
+
+
+@mcp.tool()
+def video_processing_status(video_id: str) -> dict[str, Any]:
+    """Processing/HD readiness of an uploaded video (check before publish time)."""
+    return svc().processing_status(video_id)
+
+
+@mcp.tool()
+def comment_scan(video_limit: int = 5, auto_send: Optional[bool] = None) -> dict[str, Any]:
+    """Comment watcher: scan recent videos, draft Hindi replies (approval mode)
+    or send safe replies + hold abuse/spam (auto mode). Seen comments skipped."""
+    return svc().comment_scan(video_limit, auto_send, actor="mcp")
+
+
+@mcp.tool()
+def moderate_comment(comment_id: str, status: str = "heldForReview",
+                     ban_author: bool = False) -> dict[str, Any]:
+    """Moderate a comment: published / heldForReview / rejected."""
+    return svc().yt.moderate_comment(comment_id, status, ban_author)
+
+
+@mcp.tool()
+def list_comment_drafts(status: str = "draft") -> list[dict[str, Any]]:
+    """Stored comment reply drafts awaiting owner approval (or sent/held history)."""
+    return svc().list_comment_drafts(status)
+
+
 @mcp.resource("channel://rules")
 def channel_rules() -> str:
     """The locked channel rules every connected AI must follow."""

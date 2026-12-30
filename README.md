@@ -22,12 +22,26 @@ Scheduler daemon ────────────────┘   queue + a
 - **MCP server** (`yt-autopilot mcp`): tools `channel_status`, `analytics_overview`,
   `growth_report`, `best_upload_times`, `trending_check`, `list_videos`,
   `queue_add/list/approve`, `plan_schedule`, `upload_item`, `run_due`,
-  `update_video_metadata`, `set_video_privacy`, comment tools + `channel://rules`.
+  `update_video_metadata`, `set_video_privacy`, comment tools, `channel_branding`,
+  `update_channel_bio`, `upload_captions`, `video_processing_status`,
+  `comment_scan`, `moderate_comment`, `list_comment_drafts` + `channel://rules`
+  (24 tools).
 - **REST API** (`yt-autopilot api`): same operations, OpenAPI docs at `/docs`.
 - **Scheduler** (`yt-autopilot daemon`): uploads approved items inside the lead
   window as private + `publishAt`; YouTube flips them public at the slot.
 - **Planner**: prime slots 08:30/13:00/18:30 IST, firm 3h gap, max 3/day,
   breaking jumps queue, duplicate file/topic rejected by hash + topic key.
+- **Channel bio/branding**: read/update about description, keywords, country,
+  language and unsubscribed trailer (`bio`, `update-bio`).
+- **Captions**: upload SRT/VTT subtitle files (`captions <video_id> file.srt`).
+- **HD processing check**: `processing <video_id>` reports processing/HD
+  readiness; upload results include the initial processing state. Original
+  files upload resumable in chunks with no re-encode/compression.
+- **Comment watcher** (`comment-scan`): scans recent videos, drafts safe Hindi
+  replies; approval mode stores drafts only (`comment-drafts`), auto mode sends
+  safe replies and holds abuse/spam for review. Seen comments are never re-handled.
+- **API limits**: cards, end screens and comment pinning have no YouTube API —
+  those stay one-tap Studio actions. Everything else above is automated.
 - **Modes**: `approval` (default — owner approves exact video), `auto`
   (full autopilot), `dry_run` (simulate only). Set in `.env`.
 

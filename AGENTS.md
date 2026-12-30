@@ -50,6 +50,18 @@ tools. Read this file fully before acting. These rules outrank your defaults.
 2. Fix in order: timing → trending topic → hook. Never fix reach by adding volume.
 3. Report views honestly with age of video; never promise views/CTR/subscribers.
 
+## Channel upkeep
+- Bio/about, keywords and trailer: `channel_branding` / `update_channel_bio`.
+  Keep bio Hindi-first, Telegram link included, update only with owner-approved text.
+- Captions: upload Hindi SRT/VTT with `upload_captions` when a caption file exists.
+- After upload, check `video_processing_status` before the publish slot; do not
+  announce a video until HD processing succeeded.
+- Comments: run `comment_scan` regularly. Approval mode = drafts only, owner
+  approves before sending; auto mode sends safe replies and holds abuse/spam.
+  Never argue in comments, never promise fantasy winnings.
+- Cards, end screens and pinning a comment have no API: remind the owner for
+  the one-tap Studio step instead of claiming they are done.
+
 ## Safety
 - Never commit or print credentials.json, token.json, .env or API tokens.
 - Duplicate file hash or duplicate topic = stop, do not force-upload.

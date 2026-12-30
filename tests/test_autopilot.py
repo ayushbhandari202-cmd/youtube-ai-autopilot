@@ -106,3 +106,24 @@ def test_store_roundtrip(tmp_path):
     item = store.add_item(QueueItem(id=None, file_path="a.mp4", file_hash="abc",
                                     title="T", tags=["x"]))
     assert store.get_item(item.id).tags == ["x"]
+
+
+def test_comment_classify_and_draft():
+    from yt_autopilot.comments import classify, draft_reply
+    assert classify("final team kab aayegi?") == "team_or_prediction"
+    assert classify("badhiya video bhai") == "praise"
+    assert classify("sub4sub free followers") == "abuse_or_spam"
+    d = draft_reply("playing 11 batao", "Rahul Kumar")
+    assert d["action"] == "reply" and "Rahul" in d["reply"]
+    assert draft_reply("chutiya")["action"] == "hold_for_review"
+
+
+def test_store_comment_actions(tmp_path):
+    store = Store(str(tmp_path / "c.db"))
+    assert not store.comment_seen("c1")
+    store.record_comment_action("c1", "v1", "praise", "reply", "Dhanyavaad!", "draft")
+    assert store.comment_seen("c1")
+    drafts = store.list_comment_drafts()
+    assert len(drafts) == 1 and drafts[0]["reply"] == "Dhanyavaad!"
+    store.record_comment_action("c1", "v1", "praise", "reply", "Dhanyavaad!", "sent")
+    assert store.list_comment_drafts() == []

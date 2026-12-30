@@ -38,6 +38,15 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("daemon"); p.add_argument("--interval", type=int, default=300)
     p = sub.add_parser("mcp"); p.add_argument("--transport", default="stdio",
                                               choices=["stdio", "streamable-http"])
+    sub.add_parser("bio", help="Show channel bio/branding")
+    p = sub.add_parser("update-bio"); p.add_argument("--description", default="")
+    p.add_argument("--keywords", default=""); p.add_argument("--trailer", default="")
+    p = sub.add_parser("captions"); p.add_argument("video_id"); p.add_argument("file")
+    p.add_argument("--language", default="hi"); p.add_argument("--name", default="Hindi")
+    p = sub.add_parser("processing"); p.add_argument("video_id")
+    p = sub.add_parser("comment-scan"); p.add_argument("--videos", type=int, default=5)
+    p.add_argument("--send", action="store_true", help="send replies (default: drafts in approval mode)")
+    p = sub.add_parser("comment-drafts"); p.add_argument("--status", default="draft")
     sub.add_parser("api")
 
     args = parser.parse_args(argv)
@@ -90,6 +99,20 @@ def main(argv: list[str] | None = None) -> int:
         from . import mcp_server
         sys.argv = [sys.argv[0], "--transport", args.transport]
         mcp_server.main()
+    elif args.cmd == "bio":
+        _print(service.channel_branding())
+    elif args.cmd == "update-bio":
+        _print(service.update_channel_bio(args.description, args.keywords,
+                                          trailer_video_id=args.trailer, actor="cli"))
+    elif args.cmd == "captions":
+        _print(service.upload_captions(args.video_id, args.file, args.language,
+                                       args.name, actor="cli"))
+    elif args.cmd == "processing":
+        _print(service.processing_status(args.video_id))
+    elif args.cmd == "comment-scan":
+        _print(service.comment_scan(args.videos, True if args.send else None, actor="cli"))
+    elif args.cmd == "comment-drafts":
+        _print(service.list_comment_drafts(args.status))
     elif args.cmd == "api":
         from . import api
         api.main()

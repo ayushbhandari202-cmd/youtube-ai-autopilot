@@ -4,6 +4,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Optional
 
+from . import comments as comment_rules
 from . import planner
 from .config import Settings
 from .metadata import parse_pack_file
@@ -183,6 +184,10 @@ class AutopilotService:
         notify(self.settings, f"YouTube {status}: {item.title}\n{result['url']}")
         out = updated.to_dict() if updated else {}
         out.update(result)
+        try:
+            out["processing"] = self.yt.processing_status(result["video_id"])
+        except Exception as exc:  # upload already succeeded; report, don't fail it
+            out["processing"] = {"video_id": result["video_id"], "error": str(exc)}
         if item.pinned_comment:
             out["pinned_comment_ready"] = item.pinned_comment
         return out
@@ -209,3 +214,72 @@ class AutopilotService:
             except ApprovalRequired as exc:
                 results.append({"id": item.id, "waiting_approval": str(exc)})
         return results
+
+
+    # ---------- channel bio / captions / processing / comments ----------
+    def channel_branding(self) -> dict[str, Any]:
+        return self.yt.channel_branding()
+
+    def update_channel_bio(self, description: str = "", keywords: str = "",
+                           country: str = "IN", default_language: str = "hi",
+                           trailer_video_id: str = "", actor: str = "ai") -> dict[str, Any]:
+        result = self.yt.update_channel_bio(description, keywords, country,
+                                            default_language, trailer_video_id)
+        self.store.audit(actor, "update_channel_bio", description[:200])
+        return result
+
+    def upload_captions(self, video_id: str, caption_file: str,
+                        language: str = "hi", name: str = "Hindi",
+                        actor: str = "ai") -> dict[str, Any]:
+        if not Path(caption_file).exists():
+            raise FileNotFoundError(f"Caption file not found: {caption_file}")
+        result = self.yt.upload_captions(video_id, caption_file, language, name)
+        self.store.audit(actor, "upload_captions", f"{video_id} {language}")
+        return result
+
+    def processing_status(self, video_id: str) -> dict[str, Any]:
+        return self.yt.processing_status(video_id)
+
+    def comment_scan(self, video_limit: int = 5, auto_send: Optional[bool] = None,
+                     actor: str = "ai") -> dict[str, Any]:
+        """Scan recent videos' comments. Approval mode: store reply drafts only.
+        Auto mode (or auto_send=True): send safe replies, hold abuse/spam."""
+        send = (self.settings.mode == "auto") if auto_send is None else auto_send
+        drafted, sent, held, skipped = [], [], [], 0
+        for video in self.yt.list_videos(video_limit):
+            vid = video.get("video_id") or video.get("id", "")
+            if not vid:
+                continue
+            for comment in self.yt.list_comments(vid, 20):
+                cid = comment["comment_id"]
+                if self.store.comment_seen(cid):
+                    skipped += 1
+                    continue
+                draft = comment_rules.draft_reply(comment.get("text", ""),
+                                                  comment.get("author", ""))
+                if draft["action"] == "hold_for_review":
+                    status = "draft"
+                    if send:
+                        self.yt.moderate_comment(cid, "heldForReview")
+                        status = "held"
+                        held.append(cid)
+                    self.store.record_comment_action(cid, vid, draft["kind"],
+                                                     draft["action"], "", status)
+                    if not send:
+                        drafted.append({"comment_id": cid, "video_id": vid, **draft})
+                elif send:
+                    self.yt.reply_comment(cid, draft["reply"])
+                    self.store.record_comment_action(cid, vid, draft["kind"],
+                                                     "reply", draft["reply"], "sent")
+                    sent.append(cid)
+                else:
+                    self.store.record_comment_action(cid, vid, draft["kind"],
+                                                     "reply", draft["reply"], "draft")
+                    drafted.append({"comment_id": cid, "video_id": vid, **draft})
+        self.store.audit(actor, "comment_scan",
+                         f"drafted={len(drafted)} sent={len(sent)} held={len(held)} skipped={skipped}")
+        return {"mode": self.settings.mode, "auto_send": send,
+                "drafted": drafted, "sent": sent, "held": held, "skipped_seen": skipped}
+
+    def list_comment_drafts(self, status: str = "draft") -> list[dict[str, Any]]:
+        return self.store.list_comment_drafts(status)

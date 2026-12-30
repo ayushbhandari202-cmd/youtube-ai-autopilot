@@ -36,6 +36,15 @@ CREATE TABLE IF NOT EXISTS audit (
   action TEXT NOT NULL,
   detail TEXT DEFAULT ''
 );
+CREATE TABLE IF NOT EXISTS comment_actions (
+  comment_id TEXT PRIMARY KEY,
+  video_id TEXT DEFAULT '',
+  kind TEXT DEFAULT '',
+  action TEXT DEFAULT '',
+  reply TEXT DEFAULT '',
+  status TEXT DEFAULT 'draft',
+  created_at TEXT
+);
 CREATE TABLE IF NOT EXISTS topics (
   topic_key TEXT PRIMARY KEY,
   title TEXT,
@@ -152,6 +161,31 @@ class Store:
     def audit_log(self, limit: int = 50) -> list[dict[str, Any]]:
         with self._conn() as c:
             rows = c.execute("SELECT * FROM audit ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
+        return [dict(r) for r in rows]
+
+    def record_comment_action(self, comment_id: str, video_id: str, kind: str,
+                              action: str, reply: str = "", status: str = "draft") -> dict[str, Any]:
+        with self._conn() as c:
+            c.execute(
+                """INSERT INTO comment_actions(comment_id,video_id,kind,action,reply,status,created_at)
+                   VALUES(?,?,?,?,?,?,?)
+                   ON CONFLICT(comment_id) DO UPDATE SET kind=excluded.kind,
+                     action=excluded.action, reply=excluded.reply, status=excluded.status""",
+                (comment_id, video_id, kind, action, reply, status, self._now()))
+            row = c.execute("SELECT * FROM comment_actions WHERE comment_id=?",
+                            (comment_id,)).fetchone()
+        return dict(row)
+
+    def comment_seen(self, comment_id: str) -> bool:
+        with self._conn() as c:
+            return c.execute("SELECT 1 FROM comment_actions WHERE comment_id=?",
+                             (comment_id,)).fetchone() is not None
+
+    def list_comment_drafts(self, status: str = "draft", limit: int = 50) -> list[dict[str, Any]]:
+        with self._conn() as c:
+            rows = c.execute(
+                "SELECT * FROM comment_actions WHERE status=? ORDER BY created_at DESC LIMIT ?",
+                (status, limit)).fetchall()
         return [dict(r) for r in rows]
 
     @staticmethod

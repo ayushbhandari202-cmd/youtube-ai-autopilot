@@ -39,6 +39,20 @@ class QueueAdd(BaseModel):
     thumbnail_path: str = ""
 
 
+class BioUpdate(BaseModel):
+    description: str = ""
+    keywords: str = ""
+    country: str = "IN"
+    default_language: str = "hi"
+    trailer_video_id: str = ""
+
+
+class CaptionsUpload(BaseModel):
+    caption_file: str
+    language: str = "hi"
+    name: str = "Hindi"
+
+
 class MetadataUpdate(BaseModel):
     title: str = ""
     description: str = ""
@@ -125,6 +139,45 @@ def run_due() -> list[dict[str, Any]]:
 def update_video(video_id: str, body: MetadataUpdate) -> dict[str, Any]:
     return _guard(lambda: svc().yt.update_metadata(
         video_id, body.title or None, body.description or None, body.tags))
+
+
+@app.get("/channel/branding", dependencies=[Depends(require_token)])
+def channel_branding() -> dict[str, Any]:
+    return _guard(lambda: svc().channel_branding())
+
+
+@app.patch("/channel/bio", dependencies=[Depends(require_token)])
+def update_bio(body: BioUpdate) -> dict[str, Any]:
+    return _guard(lambda: svc().update_channel_bio(
+        body.description, body.keywords, body.country, body.default_language,
+        body.trailer_video_id, actor="api"))
+
+
+@app.post("/videos/{video_id}/captions", dependencies=[Depends(require_token)])
+def upload_captions(video_id: str, body: CaptionsUpload) -> dict[str, Any]:
+    return _guard(lambda: svc().upload_captions(
+        video_id, body.caption_file, body.language, body.name, actor="api"))
+
+
+@app.get("/videos/{video_id}/processing", dependencies=[Depends(require_token)])
+def processing(video_id: str) -> dict[str, Any]:
+    return _guard(lambda: svc().processing_status(video_id))
+
+
+@app.post("/comments/scan", dependencies=[Depends(require_token)])
+def comment_scan(video_limit: int = 5, auto_send: Optional[bool] = None) -> dict[str, Any]:
+    return _guard(lambda: svc().comment_scan(video_limit, auto_send, actor="api"))
+
+
+@app.get("/comments/drafts", dependencies=[Depends(require_token)])
+def comment_drafts(status: str = "draft") -> list[dict[str, Any]]:
+    return svc().list_comment_drafts(status)
+
+
+@app.post("/comments/{comment_id}/moderate", dependencies=[Depends(require_token)])
+def moderate(comment_id: str, status: str = "heldForReview",
+             ban_author: bool = False) -> dict[str, Any]:
+    return _guard(lambda: svc().yt.moderate_comment(comment_id, status, ban_author))
 
 
 def main() -> None:

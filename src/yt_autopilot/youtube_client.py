@@ -341,3 +341,87 @@ class YouTubeClient:
                               "resourceId": {"kind": "youtube#video", "videoId": video_id}}},
         ).execute()
         return {"playlist_id": playlist_id, "video_id": video_id, "added": True}
+
+# --- appended feature methods (bound below) ---
+def _channel_branding(self) -> dict[str, Any]:
+    resp = self.data().channels().list(
+        part="snippet,brandingSettings,statistics", mine=True).execute()
+    item = resp["items"][0]
+    return {"channel_id": item["id"], "title": item["snippet"]["title"],
+            "description": item["snippet"].get("description", ""),
+            "custom_url": item["snippet"].get("customUrl", ""),
+            "country": item["snippet"].get("country", ""),
+            "branding": item.get("brandingSettings", {}),
+            "statistics": item.get("statistics", {})}
+
+def _update_channel_bio(self, description: str = "", keywords: str = "",
+                        country: str = "IN", default_language: str = "hi",
+                        trailer_video_id: str = "") -> dict[str, Any]:
+    current = self.channel_branding()
+    branding = current["branding"] or {}
+    channel = branding.get("channel", {})
+    if description:
+        channel["description"] = description
+    if keywords:
+        channel["keywords"] = keywords
+    channel["country"] = country
+    channel["defaultLanguage"] = default_language
+    branding["channel"] = channel
+    if trailer_video_id:
+        branding.setdefault("watch", {})["textColor"] = branding.get("watch", {}).get("textColor", "#FFFFFF")
+        channel["unsubscribedTrailer"] = trailer_video_id
+    self.data().channels().update(
+        part="brandingSettings",
+        body={"id": current["channel_id"], "brandingSettings": branding}).execute()
+    return {"channel_id": current["channel_id"], "bio_updated": True,
+            "description": channel.get("description", "")}
+
+def _upload_captions(self, video_id: str, caption_file: str,
+                     language: str = "hi", name: str = "Hindi") -> dict[str, Any]:
+    from googleapiclient.http import MediaFileUpload
+    resp = self.data().captions().insert(
+        part="snippet",
+        body={"snippet": {"videoId": video_id, "language": language,
+                          "name": name, "isDraft": False}},
+        media_body=MediaFileUpload(caption_file)).execute()
+    return {"video_id": video_id, "caption_id": resp["id"], "language": language}
+
+def _processing_status(self, video_id: str) -> dict[str, Any]:
+    resp = self.data().videos().list(
+        part="processingDetails,status,contentDetails", id=video_id).execute()
+    item = resp["items"][0]
+    proc = item.get("processingDetails", {})
+    return {"video_id": video_id,
+            "processing_status": proc.get("processingStatus", "unknown"),
+            "upload_status": item.get("status", {}).get("uploadStatus", ""),
+            "privacy": item.get("status", {}).get("privacyStatus", ""),
+            "definition": item.get("contentDetails", {}).get("definition", ""),
+            "duration": item.get("contentDetails", {}).get("duration", ""),
+            "hd_ready": proc.get("processingStatus") == "succeeded"
+                        and item.get("contentDetails", {}).get("definition") == "hd"}
+
+def _wait_processing(self, video_id: str, timeout_seconds: int = 900,
+                     poll_seconds: int = 20) -> dict[str, Any]:
+    waited = 0
+    while True:
+        status = self.processing_status(video_id)
+        if status["processing_status"] in ("succeeded", "failed", "terminated"):
+            return status
+        if waited >= timeout_seconds:
+            return {**status, "timed_out": True}
+        time.sleep(poll_seconds)
+        waited += poll_seconds
+
+def _moderate_comment(self, comment_id: str, status: str = "heldForReview",
+                      ban_author: bool = False) -> dict[str, Any]:
+    self.data().comments().setModerationStatus(
+        id=comment_id, moderationStatus=status,
+        banAuthor=ban_author).execute()
+    return {"comment_id": comment_id, "moderation_status": status}
+
+YouTubeClient.channel_branding = _channel_branding
+YouTubeClient.update_channel_bio = _update_channel_bio
+YouTubeClient.upload_captions = _upload_captions
+YouTubeClient.processing_status = _processing_status
+YouTubeClient.wait_processing = _wait_processing
+YouTubeClient.moderate_comment = _moderate_comment
