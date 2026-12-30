@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "youtube-autopilot": {
+      "command": "yt-autopilot",
+      "args": ["mcp"],
+      "cwd": "/ABSOLUTE/PATH/TO/youtube-ai-autopilot"
+    }
+  }
+}
