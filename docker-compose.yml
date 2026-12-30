@@ -1,0 +1,23 @@
+services:
+  scheduler:
+    build: .
+    env_file: .env
+    volumes:
+      - ./credentials.json:/app/credentials.json:ro
+      - ./token.json:/app/token.json
+      - ./data:/app/data
+      - ./queue:/app/queue
+      - ./config:/app/config:ro
+    restart: unless-stopped
+  api:
+    build: .
+    command: ["yt-autopilot", "api"]
+    env_file: .env
+    ports: ["127.0.0.1:8765:8765"]
+    volumes:
+      - ./credentials.json:/app/credentials.json:ro
+      - ./token.json:/app/token.json
+      - ./data:/app/data
+      - ./queue:/app/queue
+      - ./config:/app/config:ro
+    restart: unless-stopped
