@@ -13,6 +13,7 @@ from .models import VideoMetadata
 # yt-analytics.readonly = views / watch time / subscribers reports
 SCOPES = [
     "https://www.googleapis.com/auth/youtube",
+    "https://www.googleapis.com/auth/youtube.force-ssl",  # comments/moderation
     "https://www.googleapis.com/auth/yt-analytics.readonly",
 ]
 
