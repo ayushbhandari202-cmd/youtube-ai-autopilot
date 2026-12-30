@@ -73,18 +73,35 @@ class YouTubeClient:
         self._creds = creds
         return creds
 
+    def _http(self):
+        """Authorized HTTP honoring proxy + CA bundle env (some sandboxes
+        route egress through a TLS proxy; httplib2 ignores env by default)."""
+        import os
+        from urllib.parse import urlparse, unquote
+        import httplib2
+        import google_auth_httplib2
+        proxy = urlparse(os.environ.get("https_proxy") or os.environ.get("HTTPS_PROXY") or "")
+        proxy_info = None
+        if proxy.hostname:
+            proxy_info = httplib2.ProxyInfo(
+                httplib2.socks.PROXY_TYPE_HTTP, proxy.hostname, proxy.port,
+                proxy_user=unquote(proxy.username or ""),
+                proxy_pass=unquote(proxy.password or ""))
+        return google_auth_httplib2.AuthorizedHttp(
+            self.credentials(),
+            http=httplib2.Http(proxy_info=proxy_info,
+                               ca_certs=os.environ.get("SSL_CERT_FILE") or None))
+
     def data(self):
         if self._data is None:
             from googleapiclient.discovery import build
-
-            self._data = build("youtube", "v3", credentials=self.credentials(), cache_discovery=False)
+            self._data = build("youtube", "v3", http=self._http(), cache_discovery=False)
         return self._data
 
     def analytics_api(self):
         if self._analytics is None:
             from googleapiclient.discovery import build
-
-            self._analytics = build("youtubeAnalytics", "v2", credentials=self.credentials(), cache_discovery=False)
+            self._analytics = build("youtubeAnalytics", "v2", http=self._http(), cache_discovery=False)
         return self._analytics
 
     def connected(self) -> dict[str, Any]:

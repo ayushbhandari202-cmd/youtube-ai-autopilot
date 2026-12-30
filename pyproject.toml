@@ -10,7 +10,9 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 dependencies = [
-  "google-api-python-client>=2.100",
+  "google-auth-httplib2>=0.2",
+    "PySocks>=1.7",
+    "google-api-python-client>=2.100",
   "google-auth>=2.23",
   "google-auth-oauthlib>=1.1",
   "mcp>=1.2,<3",
