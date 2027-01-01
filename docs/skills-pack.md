@@ -1,0 +1,61 @@
+# Skills & Tools Pack — AB Bhandari Cricket Analysis
+
+Updated 1 Jan 2027. Ye list un saare tools/skills ki hai jo channel ke
+Shorts banane me use hote hain, taaki koi bhi AI connect hokar wahi
+system chala sake. Badi binary files (fonts, effects pack) repo me nahi
+hain — download/setup ka tareeka har section me hai.
+
+## Video tools (~/workspace/video-tools/)
+
+- **FFmpeg** — render, cut, audio mix (system par pehle se)
+- **faster-whisper** — voice ke word timestamps, text-voice sync
+  (`~/workspace/video-tools/.venv`, `av<14` pin zaroori)
+- **HyperFrames / GSAP / Three.js** — animation (`npm install gsap three hyperframes`)
+- **Manim, Blender, MoviePy** — khaas animation/3D shots ke liye
+  (background hi, player kabhi AI/3D nahi — real photo rule locked hai)
+
+## Video-replicate pack (~/workspace/custom-skills/video-replicate/)
+
+Ayush ke Drive se aaya `replicate-editing.zip` (213 MB, extract 292 MB).
+Repo me nahi jayega (bada hai) — sirf reference yahan hai.
+
+- **68 effects** catalogue (42 final, 26 draft): count-up number, punch-in
+  zoom, flash cut, whip pan, camera shake, bars compared, face-grid pop-in
+- **15 CC0 sound effects**: boom, impact, riser, whoosh, pop, ding, tick…
+- **3 CC0 music beds**: upbeat 112 BPM, lofi 84, ambient 70
+- Rules: locked Shorts style same; transitions instant-cut lock ke andar;
+  pack ke reference clips kabhi upload me nahi, sirf effect ka tareeka +
+  CC0 sounds. Pack ka `--cookies-from` option kabhi use nahi karna.
+
+## Font system (~/workspace/fonts/, skill: custom-skills/font_system)
+
+32 free Google Fonts (OFL/Apache, commercial use allowed). Font files repo
+me commit nahi hote — download script skill file me hai
+(Google Fonts GitHub se curl).
+
+Use map: hook **Anton**, naam **Bebas/Archivo**, stat **Montserrat/Oswald**,
+VS/poll **Passion One/Squada One**, Hindi **Teko/Bakbak One**, pill
+**Poppins ExtraBold**, thumbnail **Anton/Archivo Black/Luckiest Guy**,
+banner Hindi **Rozha One/Yatra One**. Ek scene max 2-3 fonts, dark scrim,
+stroke, English ALL CAPS.
+
+## Research / intelligence skills (~/workspace/custom-skills/)
+
+- **muse-xkit** (Jonnyhlkw/muse-xkit) — X/Twitter bina login padhna:
+  trends, search. Topic chunne se pehle cricket trending check;
+  search index real-time nahi, YouTube check hi final.
+- **muse-skill-scout** (HUANG-J-J/muse-skill-scout) — X par praised
+  skills ko GitHub par check karke risky flag karta hai; kuch install
+  karne se pehle isse check karo.
+- **Agent-Reach** (Panniantong/Agent-Reach) — YouTube/Reddit/GitHub
+  multi-platform research.
+- **muse-active-learning** (shuo4476-ship-it/muse-active-learning) —
+  nayi cheez par atke to khud GitHub se seekhne ka tareeka.
+
+## Production rules kahan hain
+
+- Locked Shorts style + winner-pattern metadata:
+  `~/workspace/custom-skills/cricket_shorts_production/SKILL.md`
+- Channel rules is repo me: `CHANNEL_RULES.md`, `AGENTS.md`
+- Telegram link har description/pinned comment me:
+  https://t.me/+MVt4AMhLav8xZDk1
