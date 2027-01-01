@@ -1,6 +1,6 @@
 # Skills & Tools Pack — AB Bhandari Cricket Analysis
 
-Updated 1 Jan 2027. Ye list un saare tools/skills ki hai jo channel ke
+Updated 2 Jan 2027. Ye list un saare tools/skills ki hai jo channel ke
 Shorts banane me use hote hain, taaki koi bhi AI connect hokar wahi
 system chala sake. Badi binary files (fonts, effects pack) repo me nahi
 hain — download/setup ka tareeka har section me hai.
@@ -8,7 +8,13 @@ hain — download/setup ka tareeka har section me hai.
 ## Video tools (~/workspace/video-tools/)
 
 - **FFmpeg** — render, cut, audio mix (system par pehle se)
-- **faster-whisper** — voice ke word timestamps, text-voice sync
+- **tinyASR (word-sync PRIMARY, final 2 Jan 2027)** — Telegram open-source
+  speech-to-text (github.com/dkaraush/tinyasr, models HuggingFace
+  TelegramMessenger/TinyASR). Hindi pack `hi-mr-ur` (~41 MB), prebuilt WASM
+  Node se, script `~/workspace/tinyasr-test/run.js`. Test Voice 3 Hindi:
+  har shabd sahi 3.8s me, Whisper small 17.4s galtiyon ke saath.
+  Word start+end timing milti hai — graphics sync isi par.
+- **faster-whisper (backup)** — tinyASR fail ho tabhi
   (`~/workspace/video-tools/.venv`, `av<14` pin zaroori)
 - **HyperFrames / GSAP / Three.js** — animation (`npm install gsap three hyperframes`)
 - **Manim, Blender, MoviePy** — khaas animation/3D shots ke liye
