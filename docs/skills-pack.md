@@ -58,10 +58,34 @@ stroke, English ALL CAPS.
 - **muse-active-learning** (shuo4476-ship-it/muse-active-learning) —
   nayi cheez par atke to khud GitHub se seekhne ka tareeka.
 
+## Shorts office — 15 specialist team (Ayush CEO, locked 2 Jan 2027)
+
+Ayush CEO hai, Muse lead, neeche 15 specialist roles. Sach ye hai ki ye
+15 alag insaan nahi, ek hi system ke 15 specialist steps hain jo
+alag-alag subagent/check se chalte hain — khaaskar QA Inspector banane
+wale se alag hoga taaki galti na chhupe. Har role ka kaam, input, output
+aur fail condition `TEAM.md` me hai
+(`~/workspace/custom-skills/cricket_shorts_production/TEAM.md`).
+
+Pipeline: 1 Trend Scout → 2 Topic Gatekeeper → 3 Fact Checker →
+4 Script Writer → 5 Hook Specialist → 7 Photo/Cutout →
+6 Graphics Designer (locked style, 3 fonts: Luckiest Guy headline,
+Bangers shock/counter, Fredoka Bold naam/stat/poll/pill) →
+8 Voice Director → 9 Sync Engineer (tinyASR) → 10 Sound Designer →
+11 Editor/Render → 12 QA Inspector (alag check) → 13 Metadata Writer
+(winner pattern) → 14 Upload Manager (fresh upload + Studio check) →
+15 Analyst (views audit, seekh wapas 1-2 ko).
+
+CEO ke decisions: style lock, topic veto, final verdict. 12 Shorts/day
+system ke andar standing approval hai; system ke bahar upload CEO ki
+approval bina nahi.
+
 ## Production rules kahan hain
 
 - Locked Shorts style + winner-pattern metadata:
   `~/workspace/custom-skills/cricket_shorts_production/SKILL.md`
+- 15-specialist team / pipeline:
+  `~/workspace/custom-skills/cricket_shorts_production/TEAM.md`
 - Channel rules is repo me: `CHANNEL_RULES.md`, `AGENTS.md`
 - Telegram link har description/pinned comment me:
   https://t.me/+MVt4AMhLav8xZDk1
