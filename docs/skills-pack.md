@@ -108,3 +108,16 @@ har jagah ek jaisi rounded corners, bina matlab shadow/glow, stock headline,
 har section ek jaisa layout, zyada badges/pills, fake numbers/testimonials — sab banned.
 Hamari sites (Vineet, Telegram landing) in se bachi hain: solid colour lock,
 real photo/logo, asli naam-number, glow sirf main CTA par.
+
+### Colour palettes — 2 quiet + 1 loud (2 Jan 2027)
+Poori table + hex codes skill me hai, chart: `~/workspace/your_files/colour-palettes.png`
+Rule: 2 shaant rang + 1 tez (loud) rang, 60/30/10. Loud sirf button/number/FREE par.
+- Campaign website: Navy + Gold — white #FFFFFF, navy #0B1F3A, gold #C9A227
+- Telegram landing: White + Red — white #FFFFFF, navy #0F2440, red #E11D2E (sirf FREE par)
+- Thumbnail/poster/highlight: Black + Gold — #0E0E0E, cream #F2EDE4, gold #C9A45C
+- Poster/banner premium: Dark Green + Gold — #0F3D33, cream #F4EFE6, brass #C2A878
+- Festival poster: Maroon + Cream — #5A1627, #F3E9E4, gold #D9A441
+- Cricket Shorts/thumbnail: Royal Blue + Yellow — #0B3D91, white, #FFD400
+- Shock thumbnail: Charcoal + Lime — #111214, #F2F4F0, #C6F135
+- Ground report: Cream + Terracotta — #FFF7F2, brown #3B2A22, #C2410C
+Contrast: gold/yellow/lime par dark text; white text sirf dark par; gold text white par nahi.
