@@ -128,3 +128,8 @@ Skill: `~/workspace/custom-skills/video_tools_stack/SKILL.md` (sections 7-8)
 - **Remotion Skills** official (`remotion-dev/skills`, `npx remotion skills add`) — 14 agent skills `~/workspace/video-tools/.agents/skills/` me; Remotion kaam se pehle sambandhit SKILL.md padho. Update: `npx remotion skills update`.
 - **Auto-Editor** v31.14.0 (`~/workspace/video-tools/.venv/bin/auto-editor`) — silence/faltu pause auto-cut. Test: 7.0s audio `--margin 0.1s` se 4.2s. Natural pacing lock barkarar; final sync tinyASR timing par, cut ke baad check zaroori.
 - **Wan 2.2 / GPU:** Ayush ke PC ke GPU par ComfyUI se chalega, connection Tailscale private network se (PC on + internet zaroori). VRAM: 8GB=5B GGUF 480p slow, 12GB=5B/14B GGUF Q3-Q4, 16GB=14B GGUF Q4-Q5, 24GB=14B FP8 720p. Real photo rule barkarar — AI player/face kabhi nahi, sirf background/mood shots.
+
+### Chaar GitHub video repos audit (2 Jan 2027)
+- **OpenMontage** (OpenMontageInc/OpenMontage, AGPL) — agentic full production pipeline; **video-use** (browser-use/video-use) — footage cut/caption/grade, ElevenLabs key maangta hai; **explainer-video** (doorlessai/explainer-video, MIT) — 133 Three.js/Canvas explainer templates; **ffmpeg-skill** (kajisho5/ffmpeg-skill, MIT) — 41 local FFmpeg tools + MCP, no API key.
+- Safety: clone par execution-risk check fail, isliye inka code install/run nahi hua; text-only equivalent apne FFmpeg/PIL/Remotion/tinyASR se bana, demos `your_files/demo1-4-*.mp4`. Asli install Ayush ki saaf haan ke baad hi.
+- Use: long-video pipeline planning, ground-report footage edit, chart/explainer scenes, probe→edit→verify. Shorts locked style nahi badlegi.
