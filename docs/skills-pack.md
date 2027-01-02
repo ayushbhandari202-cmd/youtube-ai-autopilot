@@ -121,3 +121,10 @@ Rule: 2 shaant rang + 1 tez (loud) rang, 60/30/10. Loud sirf button/number/FREE 
 - Shock thumbnail: Charcoal + Lime — #111214, #F2F4F0, #C6F135
 - Ground report: Cream + Terracotta — #FFF7F2, brown #3B2A22, #C2410C
 Contrast: gold/yellow/lime par dark text; white text sirf dark par; gold text white par nahi.
+
+### Remotion + Remotion Skills + Auto-Editor (2 Jan 2027)
+Skill: `~/workspace/custom-skills/video_tools_stack/SKILL.md` (sections 7-8)
+- **Remotion** v4.0.553 (`~/workspace/video-tools/`, `npm install remotion @remotion/cli @remotion/renderer @remotion/bundler react react-dom`) — code se motion graphics/animated scenes, khaaskar long video ke liye. Test render pass 2 Jan 2027 (540x960, 2s MP4). Shorts ki locked style nahi badlegi.
+- **Remotion Skills** official (`remotion-dev/skills`, `npx remotion skills add`) — 14 agent skills `~/workspace/video-tools/.agents/skills/` me; Remotion kaam se pehle sambandhit SKILL.md padho. Update: `npx remotion skills update`.
+- **Auto-Editor** v31.14.0 (`~/workspace/video-tools/.venv/bin/auto-editor`) — silence/faltu pause auto-cut. Test: 7.0s audio `--margin 0.1s` se 4.2s. Natural pacing lock barkarar; final sync tinyASR timing par, cut ke baad check zaroori.
+- **Wan 2.2 / GPU:** Ayush ke PC ke GPU par ComfyUI se chalega, connection Tailscale private network se (PC on + internet zaroori). VRAM: 8GB=5B GGUF 480p slow, 12GB=5B/14B GGUF Q3-Q4, 16GB=14B GGUF Q4-Q5, 24GB=14B FP8 720p. Real photo rule barkarar — AI player/face kabhi nahi, sirf background/mood shots.
