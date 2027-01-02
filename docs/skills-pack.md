@@ -89,3 +89,14 @@ approval bina nahi.
 - Channel rules is repo me: `CHANNEL_RULES.md`, `AGENTS.md`
 - Telegram link har description/pinned comment me:
   https://t.me/+MVt4AMhLav8xZDk1
+
+## Premium web design — 7 rules (2 Jan 2027)
+Skill: `~/workspace/custom-skills/premium_web_design/SKILL.md`
+1. Design system lock — 3 colour, 2 font, 1 spacing scale
+2. 8-point grid — har gap 8/16/24/32
+3. Type scale — sirf 3 text size
+4. 60-30-10 colour rule — accent sirf action par
+5. Three.js hero — halka 3D, speed ghate to nahi (`~/workspace/video-tools/node_modules/three`)
+6. GSAP ScrollTrigger — scroll par section pop-in (`~/workspace/video-tools/node_modules/gsap`)
+7. Micro-interactions — har click par turant response, dead button kabhi nahi
+Lagta hai: Vineet campaign website, Telegram landing page, har web page.
