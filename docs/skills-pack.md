@@ -100,3 +100,11 @@ Skill: `~/workspace/custom-skills/premium_web_design/SKILL.md`
 6. GSAP ScrollTrigger — scroll par section pop-in (`~/workspace/video-tools/node_modules/gsap`)
 7. Micro-interactions — har click par turant response, dead button kabhi nahi
 Lagta hai: Vineet campaign website, Telegram landing page, har web page.
+
+### AI-look galtiyan — kabhi mat karo (2 Jan 2027)
+Poori list + sahi tareeka skill me hai. Short me:
+purple/blue gradient hero, sab kuch center, card-in-card, generic emoji icons,
+har jagah ek jaisi rounded corners, bina matlab shadow/glow, stock headline,
+har section ek jaisa layout, zyada badges/pills, fake numbers/testimonials — sab banned.
+Hamari sites (Vineet, Telegram landing) in se bachi hain: solid colour lock,
+real photo/logo, asli naam-number, glow sirf main CTA par.
